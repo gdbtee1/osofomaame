@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bodoni-moda";
+@import "@fontsource-variable/dm-sans";
+
+@theme {
+  --color-ivory: #FCFAF6;
+  --color-terracotta: #AC442B;
+  --color-espresso: #30251F;
+  --color-sand: #F3E6DC;
+  --color-gold: #E6B94A;
+  --color-muted: #74645B;
+  --color-line: #DFD6CD;
+
+  --font-display: "Bodoni Moda Variable", Georgia, serif;
+  --font-body: "DM Sans Variable", Arial, sans-serif;
+}
+
+:root {
+  font-family: var(--font-body);
+  color: var(--color-espresso);
+  background: var(--color-ivory);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #AC442B;
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid #AC442B;
+  outline-offset: 5px;
+}
+
+.site-container {
+  width: min(100% - 64px, 1440px);
+  margin-inline: auto;
+}
+
+.section-space {
+  padding-block: clamp(64px, 8vw, 128px);
+}
+
+.editorial-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+@media (max-width: 767px) {
+  .site-container {
+    width: calc(100% - 40px);
+  }
+
+  html {
+    scroll-padding-top: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 400px) {
+  header .site-container {
+    width: calc(100% - 28px);
+    gap: 6px;
+  }
+
+  header a[aria-label="Osofomaame homepage"]
+  > div:first-child {
+    font-size: 17px;
+  }
+
+  header a[href="#donate"] {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+
+  header button[aria-controls="mobile-navigation"] {
+    min-width: 40px;
+  }
+}

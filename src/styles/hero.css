@@ -1,0 +1,253 @@
+.foundation-hero {
+  background: var(--color-ivory);
+  padding-top: 36px;
+  padding-bottom: 32px;
+}
+
+.hero-overline {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 38px;
+}
+
+.hero-overline-line {
+  width: 44px;
+  height: 1px;
+  background: var(--color-terracotta);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 90px);
+}
+
+.hero-content {
+  padding-block: 24px;
+}
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(54px, 6.3vw, 112px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  color: var(--color-espresso);
+}
+
+.hero-heading em {
+  font-weight: 500;
+  color: var(--color-terracotta);
+}
+
+.hero-description {
+  max-width: 460px;
+  margin-top: 28px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.8;
+  color: var(--color-muted);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.primary-button {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  background: var(--color-terracotta);
+  color: white;
+  padding: 17px 24px;
+  min-height: 54px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .25s ease;
+}
+
+.primary-button:hover {
+  background: var(--color-espresso);
+}
+
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-espresso);
+  transition: color .2s ease;
+}
+
+.editorial-link:hover {
+  color: var(--color-terracotta);
+  border-color: var(--color-terracotta);
+}
+
+.hero-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.hero-image-wrapper {
+  position: relative;
+  aspect-ratio: 4 / 4.8;
+  background: var(--color-sand);
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .9s ease;
+}
+
+@media (hover: hover) {
+  .hero-image-wrapper:hover .hero-image {
+    transform: scale(1.025);
+  }
+}
+
+.hero-image-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--color-terracotta);
+  color: white;
+  padding: 13px 20px;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+.hero-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  font-size: 10px;
+  color: var(--color-muted);
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--color-line);
+  margin-top: 40px;
+  padding-top: 18px;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.hero-bottom-brand {
+  color: var(--color-terracotta);
+  font-weight: 600;
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+  .hero-layout {
+    gap: 32px;
+  }
+
+  .hero-heading {
+    font-size: clamp(48px, 6.6vw, 72px);
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .foundation-hero {
+    padding-top: 26px;
+    padding-bottom: 24px;
+  }
+
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .hero-overline {
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 9px;
+    margin-bottom: 24px;
+  }
+
+  .hero-overline-line {
+    width: 22px;
+  }
+
+  .hero-content {
+    padding: 0;
+  }
+
+  .hero-heading {
+    font-size: clamp(48px, 12vw, 78px);
+    line-height: 1.02;
+  }
+
+  .hero-description {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    margin-top: 26px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .editorial-link {
+    align-self: flex-start;
+  }
+
+  .hero-image-wrapper {
+    aspect-ratio: 4 / 4.2;
+  }
+
+  .hero-bottom {
+    margin-top: 26px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-heading {
+    font-size: 45px;
+  }
+
+  .hero-overline {
+    letter-spacing: .06em;
+  }
+}
