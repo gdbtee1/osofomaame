@@ -1,0 +1,230 @@
+.immersive-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-terracotta);
+  color: var(--color-ivory);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.immersive-menu[open] {
+  animation: immersive-enter 480ms
+    cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.immersive-menu::backdrop {
+  background: rgba(48, 37, 31, .35);
+}
+
+.immersive-menu-inner {
+  width: min(100%, 850px);
+  min-height: 100%;
+  margin-inline: auto;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    clamp(24px, 6vw, 70px)
+    max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.immersive-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.immersive-brand {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.immersive-tagline {
+  margin-top: 8px;
+  font-size: 8px;
+  letter-spacing: .2em;
+}
+
+.immersive-close {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.immersive-menu :focus-visible {
+  outline: 2px solid var(--color-ivory);
+  outline-offset: 4px;
+}
+
+.immersive-links {
+  padding-block: clamp(36px, 7vh, 80px);
+  flex: 1;
+}
+
+.immersive-eyebrow {
+  color: #F8E4DB;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  margin-bottom: 22px;
+}
+
+.immersive-links > a:not(.immersive-donate) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: clamp(18px, 3vh, 30px);
+  min-height: 64px;
+  border-bottom: 1px solid rgba(255,255,255,.3);
+  font-family: var(--font-display);
+  font-size: clamp(29px, 7vw, 58px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  animation: immersive-link 500ms
+    cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.immersive-links svg {
+  flex-shrink: 0;
+}
+
+.immersive-donate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 22px;
+  margin-top: 30px;
+  min-height: 56px;
+  background: var(--color-ivory);
+  color: var(--color-terracotta);
+  font-size: 14px;
+  font-weight: 600;
+  animation: immersive-link 500ms 320ms both;
+}
+
+.immersive-donate:focus-visible {
+  outline: 2px solid var(--color-ivory);
+  outline-offset: 5px;
+}
+
+.immersive-footer {
+  border-top: 1px solid rgba(255,255,255,.3);
+  padding-top: 24px;
+}
+
+.immersive-footer > span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #F8E4DB;
+}
+
+.immersive-footer p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(26px, 5vw, 42px);
+  line-height: 1.2;
+  margin-block: 16px;
+}
+
+@keyframes immersive-enter {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes immersive-link {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-height: 650px) {
+  .immersive-links {
+    padding-block: 24px;
+  }
+
+  .immersive-links > a:not(.immersive-donate) {
+    padding-block: 15px;
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .immersive-menu,
+  .immersive-links > a {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+header button:focus:not(:focus-visible),
+.immersive-close:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.immersive-close {
+  transition: transform 200ms ease;
+}
+
+@media (hover: hover) {
+  .immersive-close:hover {
+    transform: rotate(90deg);
+  }
+}
+
+.immersive-links > a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 380px) {
+  .immersive-menu-inner {
+    padding-inline: 20px;
+  }
+
+  .immersive-links > a:not(.immersive-donate) {
+    font-size: 28px;
+  }
+
+  .immersive-brand {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .immersive-close {
+    transition: none;
+  }
+
+  .immersive-close:hover {
+    transform: none;
+  }
+}

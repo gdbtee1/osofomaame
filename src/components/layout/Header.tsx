@@ -1,10 +1,7 @@
-import { FaInstagram, FaFacebookF } from 'react-icons/fa6'
-import { useEffect, useState } from 'react'
-import {
-  ArrowUpRight,
-  Menu,
-  X,
-} from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import '../../styles/navigation.css'
 
 const navigation = [
   { label: 'About Us', href: '#about' },
@@ -15,118 +12,226 @@ const navigation = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false)
+    const dialog = dialogRef.current
+
+    if (!dialog || !menuOpen) return
+
+    dialog.showModal()
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const desktop = window.matchMedia('(min-width: 1280px)')
+
+    const handleResize = () => {
+      if (desktop.matches) setMenuOpen(false)
     }
 
-    window.addEventListener('keydown', handleEscape)
-    return () => window.removeEventListener('keydown', handleEscape)
-  }, [])
+    desktop.addEventListener('change', handleResize)
+
+    return () => {
+      if (dialog.open) dialog.close()
+      document.body.style.overflow = previousOverflow
+      desktop.removeEventListener('change', handleResize)
+    }
+  }, [menuOpen])
+
+  function closeMenu() {
+    dialogRef.current?.close()
+    setMenuOpen(false)
+    triggerRef.current?.focus()
+  }
+
+  function navigate(href: string) {
+    dialogRef.current?.close()
+    setMenuOpen(false)
+
+    requestAnimationFrame(() => {
+      const target = document.getElementById(href.slice(1))
+
+      window.history.pushState(null, '', href)
+
+      if (target) {
+        target.setAttribute('tabindex', '-1')
+        target.focus({ preventScroll: true })
+        target.scrollIntoView({ block: 'start' })
+      }
+    })
+  }
 
   return (
-    <header className="sticky top-0 z-50">
+    <>
+      <header className="sticky top-0 z-50">
 
-      {/* Institutional utility bar */}
-      <div className="hidden md:block bg-espresso text-ivory">
-        <div className="site-container flex h-9 items-center justify-between text-[11px] tracking-wide">
-          <span>Grand Rapids, Michigan</span>
-
-          <div className="flex items-center gap-5">
+        <div className="hidden md:block bg-espresso text-ivory">
+          <div className="site-container flex h-9 items-center justify-between text-[11px] tracking-wide">
+            <span>Grand Rapids, Michigan</span>
             <span>501(c)(3) Nonprofit Organization</span>
-            <span className="h-3 w-px bg-white/25" />
-            <FaInstagram size={13} aria-hidden="true" />
-            <FaFacebookF size={13} aria-hidden="true" />
           </div>
         </div>
-      </div>
 
-      {/* Main navigation */}
-      <div className="relative border-b border-line bg-ivory">
-        <div className="site-container flex h-[76px] lg:h-[94px] items-center justify-between gap-4">
+        <div className="border-b border-line bg-ivory">
+          <div className="site-container flex h-[76px] lg:h-[94px] items-center justify-between gap-4">
 
-          {/* Temporary typographic brand */}
-          <a href="#" aria-label="Osofomaame homepage"
-             className="shrink-0">
-            <div className="font-display text-[20px] sm:text-[26px] font-semibold tracking-[-0.05em] text-terracotta leading-none">
-              OSOFOMAAME
-            </div>
-
-            <div className="mt-1.5 text-[7px] sm:text-[9px] tracking-[0.22em] text-muted">
-              WE ARE THE VILLAGE
-            </div>
-          </a>
-
-          {/* Desktop links */}
-          <nav aria-label="Main navigation"
-               className="hidden xl:flex items-center gap-7">
-            {navigation.map(link => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-[13px] font-medium transition-colors hover:text-terracotta"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3">
             <a
-              href="#donate"
-              className="flex items-center justify-center gap-2 bg-terracotta px-4 sm:px-6 min-h-11 text-white text-xs sm:text-sm font-medium transition-colors hover:bg-espresso"
+              href="#"
+              aria-label="Osofomaame homepage"
+              className="shrink-0"
             >
-              <span className="hidden sm:inline">Give today</span>
-              <span className="sm:hidden">Donate</span>
-              <ArrowUpRight size={15} />
+              <div className="font-display text-[20px] sm:text-[26px] font-semibold tracking-[-0.05em] text-terracotta leading-none">
+                OSOFOMAAME
+              </div>
+
+              <div className="mt-1.5 text-[7px] sm:text-[9px] tracking-[0.22em] text-muted">
+                WE ARE THE VILLAGE
+              </div>
             </a>
 
-            <button
-              type="button"
-              aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="xl:hidden flex min-h-11 min-w-11 items-center justify-center"
+            <nav
+              aria-label="Main navigation"
+              className="hidden xl:flex items-center gap-7"
             >
-              {menuOpen ? <X size={25} /> : <Menu size={25} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile navigation */}
-        {menuOpen && (
-          <nav
-            id="mobile-navigation"
-            aria-label="Mobile navigation"
-            className="xl:hidden absolute top-full left-0 right-0 bg-ivory border-b border-line shadow-lg"
-          >
-            <div className="site-container py-5">
               {navigation.map(link => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between border-b border-line py-5 text-lg"
+                  className="text-[13px] font-medium transition-colors hover:text-terracotta"
                 >
                   {link.label}
-                  <ArrowUpRight size={17} />
                 </a>
               ))}
+            </nav>
+
+            <div className="flex items-center gap-3">
 
               <a
                 href="#donate"
-                onClick={() => setMenuOpen(false)}
-                className="mt-6 flex items-center justify-between bg-terracotta p-4 text-white"
+                className="flex items-center justify-center gap-2 bg-terracotta px-4 sm:px-6 min-h-11 text-white text-xs sm:text-sm font-medium hover:bg-espresso transition-colors"
               >
-                Support our mission
-                <ArrowUpRight size={18} />
+                <span className="hidden sm:inline">
+                  Give today
+                </span>
+
+                <span className="sm:hidden">
+                  Donate
+                </span>
+
+                <ArrowUpRight size={15} />
               </a>
+
+              <button
+                ref={triggerRef}
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded={menuOpen}
+                aria-haspopup="dialog"
+                aria-controls="mobile-navigation"
+                onClick={() => setMenuOpen(true)}
+                className="xl:hidden flex min-h-11 min-w-11 items-center justify-center"
+              >
+                <Menu size={25} strokeWidth={1.6} />
+              </button>
+
             </div>
-          </nav>
-        )}
-      </div>
-    </header>
+          </div>
+        </div>
+      </header>
+
+      {createPortal(
+        <dialog
+          ref={dialogRef}
+          id="mobile-navigation"
+          className="immersive-menu"
+          aria-label="Mobile navigation"
+          onCancel={event => {
+            event.preventDefault()
+            closeMenu()
+          }}
+        >
+          {menuOpen && (
+            <div className="immersive-menu-inner">
+
+              <div className="immersive-menu-header">
+
+                <div>
+                  <div className="immersive-brand">
+                    OSOFOMAAME
+                  </div>
+
+                  <div className="immersive-tagline">
+                    WE ARE THE VILLAGE
+                  </div>
+                </div>
+
+                <button
+                  autoFocus
+                  type="button"
+                  className="immersive-close"
+                  aria-label="Close navigation"
+                  onClick={closeMenu}
+                >
+                  <X size={29} strokeWidth={1.5} />
+                </button>
+
+              </div>
+
+              <nav
+                className="immersive-links"
+                aria-label="Explore the village"
+              >
+                <p className="immersive-eyebrow">
+                  Explore the village
+                </p>
+
+                {navigation.map((link, index) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    style={{
+                      animationDelay: `${100 + index * 55}ms`,
+                    }}
+                    onClick={event => {
+                      event.preventDefault()
+                      navigate(link.href)
+                    }}
+                  >
+                    <span>{link.label}</span>
+                    <ArrowUpRight size={23} strokeWidth={1.5} />
+                  </a>
+                ))}
+
+                <a
+                  href="#donate"
+                  className="immersive-donate"
+                  onClick={event => {
+                    event.preventDefault()
+                    navigate('#donate')
+                  }}
+                >
+                  Support our mission
+                  <ArrowUpRight size={21} />
+                </a>
+              </nav>
+
+              <div className="immersive-footer">
+                <span>Grand Rapids, Michigan</span>
+
+                <p>Every child deserves a village.</p>
+
+                <span>
+                  Community. Culture. Belonging.
+                </span>
+              </div>
+
+            </div>
+          )}
+        </dialog>,
+        document.body
+      )}
+    </>
   )
 }

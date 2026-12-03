@@ -202,3 +202,67 @@
     max-width: 100%;
   }
 }
+
+/* Larger foundation logos */
+
+.partner-logo-item {
+  height: 110px;
+  padding-inline: 24px;
+}
+
+.partner-logo-item img {
+  width: 100%;
+  max-width: 260px;
+  height: 85px;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .partner-logo-item {
+    width: 200px;
+    height: 92px;
+    padding-inline: 16px;
+  }
+
+  .partner-logo-item img {
+    height: 66px;
+    max-width: 168px;
+  }
+}
+
+/* Refined animation control */
+
+.partners-marquee-section {
+  position: relative;
+}
+
+.partners-controls {
+  position: absolute;
+  right: 18px;
+  bottom: 4px;
+  margin: 0;
+}
+
+.partners-pause {
+  width: 44px;
+  height: 44px;
+  opacity: .45;
+  border: none;
+  background: transparent;
+  transition: opacity .2s ease;
+}
+
+.partners-pause:hover,
+.partners-pause:focus-visible {
+  opacity: 1;
+}
+
+.partners-pause:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-controls {
+    display: none;
+  }
+}
