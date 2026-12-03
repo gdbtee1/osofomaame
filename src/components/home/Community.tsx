@@ -14,7 +14,7 @@ export default function Community() {
 
         <div className="community-layout">
 
-          <figure className="community-figure">
+          <figure className="community-figure" data-reveal="soft">
             <img
               src={import.meta.env.BASE_URL + "images/community-story.jpg"}
               alt="Community gathering organized by Osofomaame"
@@ -34,7 +34,7 @@ export default function Community() {
             </figcaption>
           </figure>
 
-          <div className="community-content">
+          <div className="community-content" data-reveal="soft">
 
             <span className="section-eyebrow">
               More than an organization

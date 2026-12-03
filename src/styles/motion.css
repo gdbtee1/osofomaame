@@ -1,0 +1,61 @@
+/* Subtle editorial entrance animations */
+
+[data-reveal].is-visible {
+  animation: editorial-reveal 750ms
+    cubic-bezier(.22, 1, .36, 1) both;
+}
+
+[data-reveal="soft"].is-visible {
+  animation-name: editorial-soft;
+}
+
+@keyframes editorial-reveal {
+  from {
+    opacity: .35;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes editorial-soft {
+  from {
+    opacity: .45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Subtle button interactions */
+
+.primary-button svg,
+.donation-primary svg,
+.donation-secondary svg,
+.editorial-link svg {
+  transition: transform 250ms ease;
+}
+
+@media (hover: hover) {
+  .primary-button:hover svg,
+  .donation-primary:hover svg,
+  .donation-secondary:hover svg,
+  .editorial-link:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Keyboard accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal].is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

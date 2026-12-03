@@ -21,7 +21,7 @@ export default function Impact() {
           <span className="section-marker-line" />
         </div>
 
-        <div className="impact-intro">
+        <div className="impact-intro" data-reveal="soft">
           <h2 className="editorial-heading">
             The numbers
             <br />
@@ -36,7 +36,7 @@ export default function Impact() {
           </p>
         </div>
 
-        <div className="impact-data">
+        <div className="impact-data" data-reveal="soft">
 
           <div className="impact-feature">
             <span className="impact-number">10,000+</span>

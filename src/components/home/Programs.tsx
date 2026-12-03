@@ -35,7 +35,7 @@ export default function Programs() {
           <span className="section-marker-line" />
         </div>
 
-        <div className="programs-intro">
+        <div className="programs-intro" data-reveal="soft">
           <h2 className="editorial-heading">
             Creating change
             <br />

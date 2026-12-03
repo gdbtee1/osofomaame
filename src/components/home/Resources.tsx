@@ -31,7 +31,7 @@ export default function Resources() {
 
         <div className="resources-layout">
 
-          <div className="resources-intro">
+          <div className="resources-intro" data-reveal="soft">
             <p className="section-eyebrow">
               Information & support
             </p>

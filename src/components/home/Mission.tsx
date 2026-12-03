@@ -10,7 +10,7 @@ export default function Mission() {
           <span className="section-marker-line" />
         </div>
 
-        <div className="mission-layout">
+        <div className="mission-layout" data-reveal="soft">
 
           <h2 className="editorial-heading mission-heading">
             A stronger village.

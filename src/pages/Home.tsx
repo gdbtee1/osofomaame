@@ -1,3 +1,5 @@
+import useScrollReveal from '../hooks/useScrollReveal'
+import '../styles/motion.css'
 import Header from '../components/layout/Header'
 import Hero from '../components/home/Hero'
 import Partners from '../components/home/Partners'
@@ -12,6 +14,8 @@ import '../styles/foundation.css'
 import '../styles/community.css'
 
 export default function Home() {
+  useScrollReveal()
+
   return (
     <>
       <a
